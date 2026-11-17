@@ -42,6 +42,7 @@ namespace RfoLogViewer.Forms
             this._treeDeleteLogStructMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this._grid = new RfoLogViewer.Controls.LogDataGridView();
             this.gridContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this._sortDescendingMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this._viewQueryMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this._layoutSaveTimer = new System.Windows.Forms.Timer(this.components);
             this._toolStrip.SuspendLayout();
@@ -275,15 +276,24 @@ namespace RfoLogViewer.Forms
             // gridContextMenu
             //
             this.gridContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this._sortDescendingMenuItem,
             this._viewQueryMenuItem});
             this.gridContextMenu.Name = "gridContextMenu";
-            this.gridContextMenu.Size = new System.Drawing.Size(141, 26);
+            this.gridContextMenu.Size = new System.Drawing.Size(161, 48);
             this.gridContextMenu.Opening += new System.ComponentModel.CancelEventHandler(this.GridContextMenu_Opening);
+            //
+            // _sortDescendingMenuItem
+            //
+            this._sortDescendingMenuItem.CheckOnClick = true;
+            this._sortDescendingMenuItem.Name = "_sortDescendingMenuItem";
+            this._sortDescendingMenuItem.Size = new System.Drawing.Size(160, 22);
+            this._sortDescendingMenuItem.Text = "Sort descending";
+            this._sortDescendingMenuItem.Click += new System.EventHandler(this.SortDescendingItem_Click);
             //
             // _viewQueryMenuItem
             //
             this._viewQueryMenuItem.Name = "_viewQueryMenuItem";
-            this._viewQueryMenuItem.Size = new System.Drawing.Size(140, 22);
+            this._viewQueryMenuItem.Size = new System.Drawing.Size(160, 22);
             this._viewQueryMenuItem.Text = "View query...";
             this._viewQueryMenuItem.Click += new System.EventHandler(this.ViewQueryMenuItem_Click);
             //
@@ -347,6 +357,7 @@ namespace RfoLogViewer.Forms
         private System.Windows.Forms.ToolStripMenuItem _treeDeleteLogStructMenuItem;
         private RfoLogViewer.Controls.LogDataGridView _grid;
         private System.Windows.Forms.ContextMenuStrip gridContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem _sortDescendingMenuItem;
         private System.Windows.Forms.ToolStripMenuItem _viewQueryMenuItem;
         private System.Windows.Forms.Timer _layoutSaveTimer;
     }

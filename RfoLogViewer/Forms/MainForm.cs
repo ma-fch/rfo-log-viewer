@@ -144,7 +144,9 @@ namespace RfoLogViewer.Forms
 		private void FindPreviousItem_Click(object sender, EventArgs e) => this.FindPrevious();
 		private void SortDescendingItem_Click(object sender, EventArgs e)
 		{
-			this._sortDescending = this.sortDescendingItem.Checked;
+			var clickedItem = sender as ToolStripMenuItem;
+			this._sortDescending = (clickedItem != null) ? clickedItem.Checked : this.sortDescendingItem.Checked;
+			this.SyncSortDescendingMenuItems();
 			this.SaveSortDescendingSetting();
 			if (this._tree.SelectedNode != null)
 			{
@@ -825,7 +827,13 @@ namespace RfoLogViewer.Forms
 		private void LoadSortDescendingSetting()
 		{
 			this._sortDescending = Settings.Default.SortDescending;
+			this.SyncSortDescendingMenuItems();
+		}
+
+		private void SyncSortDescendingMenuItems()
+		{
 			this.sortDescendingItem.Checked = this._sortDescending;
+			this._sortDescendingMenuItem.Checked = this._sortDescending;
 		}
 
 		private void SaveSortDescendingSetting()
@@ -998,6 +1006,7 @@ namespace RfoLogViewer.Forms
 
 		private void GridContextMenu_Opening(object sender, System.ComponentModel.CancelEventArgs e)
 		{
+			this._sortDescendingMenuItem.Checked = this._sortDescending;
 			this._viewQueryMenuItem.Enabled = this.CanViewSelectedLogQuery();
 			if (!this._isLogTableView)
 			{
